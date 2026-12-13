@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cipher suite</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Cipher suite</h1>
+    <p>Encrypt and decrypt text with classical ciphers.</p>
+  </header>
+
+  <main>
+    <!-- cipher and key -->
+    <section class="panel" id="keyPanel">
+      <div class="key-row">
+        <div class="cipher-pick">
+          <label for="cipher">Cipher</label>
+          <select id="cipher"></select>
+        </div>
+        <div id="fields" class="fields"></div>
+      </div>
+      <div class="opts">
+        <label class="check"><input type="checkbox" id="keepOthers" checked> Keep spaces and punctuation</label>
+        <label class="check"><input type="checkbox" id="upper"> Output in capital letters</label>
+      </div>
+      <p id="msg" class="msg" role="alert"></p>
+    </section>
+
+    <div class="cols">
+      <!-- encoder -->
+      <section class="panel">
+        <h2>Encoder</h2>
+        <label for="encIn">Plain text</label>
+        <div class="box">
+          <textarea id="encIn" placeholder="Type or paste the text to encrypt" spellcheck="false"></textarea>
+          <div class="tools">
+            <button class="tool small" type="button" data-copy="encIn">Copy</button>
+            <button class="tool" type="button" data-paste="encIn">Paste</button>
+          </div>
+        </div>
+        <button class="primary" id="enc" type="button">Encrypt</button>
+        <p class="pmsg" id="encMsg" role="alert"></p>
+        <label>Cipher text</label>
+        <div class="box">
+          <div class="out" id="encOut"></div>
+          <div class="tools"><button class="tool" type="button" data-copy="encOut">Copy</button></div>
+        </div>
+      </section>
+
+      <!-- decoder -->
+      <section class="panel">
+        <h2>Decoder</h2>
+        <label for="decIn">Cipher text</label>
+        <div class="box">
+          <textarea id="decIn" placeholder="Type or paste the text to decrypt" spellcheck="false"></textarea>
+          <div class="tools">
+            <button class="tool small" type="button" data-copy="decIn">Copy</button>
+            <button class="tool" type="button" data-paste="decIn">Paste</button>
+          </div>
+        </div>
+        <button class="primary" id="dec" type="button">Decrypt</button>
+        <p class="pmsg" id="decMsg" role="alert"></p>
+        <label>Plain text</label>
+        <div class="box">
+          <div class="out" id="decOut"></div>
+          <div class="tools"><button class="tool" type="button" data-copy="decOut">Copy</button></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- lookup table -->
+    <section class="panel" id="tablePanel">
+      <h2>Lookup table</h2>
+      <div class="scroll"><table id="table"></table></div>
+    </section>
+
+    <!-- about -->
+    <section class="panel" id="infoPanel">
+      <h2>About this cipher</h2>
+      <div id="info"></div>
+    </section>
+  </main>
+
+  <script src="js/registry.js"></script>
+  <script src="js/ciphers/affine.js"></script>
+  <!-- <script src="js/ciphers/caesar.js"></script> -->
+  <!-- <script src="js/ciphers/vigenere.js"></script> -->
+  <script src="js/app.js"></script>
+</body>
+</html>
